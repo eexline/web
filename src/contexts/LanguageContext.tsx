@@ -31,6 +31,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'Get Signal',
     'main.generating': 'Generating...',
     'main.waiting': 'Waiting:',
+    'main.weekendClosed': 'Market Closed (Weekend)',
+    'main.weekendInfo': 'You can get signals in OTC market on weekends',
     
     // SignalCard
     'signal.title': 'SIGNAL',
@@ -78,6 +80,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'Получить сигнал',
     'main.generating': 'Генерация...',
     'main.waiting': 'Ожидание:',
+    'main.weekendClosed': 'Рынок закрыт (Выходные)',
+    'main.weekendInfo': 'В выходные дни вы можете получить сигнал на рынке OTC',
     
     // SignalCard
     'signal.title': 'СИГНАЛ',
@@ -125,6 +129,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'Signal olish',
     'main.generating': 'Yaratilmoqda...',
     'main.waiting': 'Kutish:',
+    'main.weekendClosed': 'Bozor yopiq (Dam olish kunlari)',
+    'main.weekendInfo': 'Dam olish kunlarida OTC bozorida signal olishingiz mumkin',
     
     // SignalCard
     'signal.title': 'SIGNAL',
@@ -172,6 +178,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'सिग्नल प्राप्त करें',
     'main.generating': 'उत्पन्न हो रहा है...',
     'main.waiting': 'प्रतीक्षा:',
+    'main.weekendClosed': 'बाजार बंद (सप्ताहांत)',
+    'main.weekendInfo': 'सप्ताहांत में आप OTC बाजार में सिग्नल प्राप्त कर सकते हैं',
     
     // SignalCard
     'signal.title': 'सिग्नल',
@@ -219,6 +227,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'Obter sinal',
     'main.generating': 'Gerando...',
     'main.waiting': 'Aguardando:',
+    'main.weekendClosed': 'Mercado Fechado (Fim de Semana)',
+    'main.weekendInfo': 'Você pode obter sinais no mercado OTC nos fins de semana',
     
     // SignalCard
     'signal.title': 'SINAL',
@@ -266,6 +276,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'الحصول على إشارة',
     'main.generating': 'جارٍ التوليد...',
     'main.waiting': 'في الانتظار:',
+    'main.weekendClosed': 'السوق مغلق (عطلة نهاية الأسبوع)',
+    'main.weekendInfo': 'يمكنك الحصول على إشارات في سوق OTC في عطلات نهاية الأسبوع',
     
     // SignalCard
     'signal.title': 'إشارة',
@@ -313,6 +325,8 @@ const translations: Record<Language, Record<string, string>> = {
     'main.getSignal': 'Obtener señal',
     'main.generating': 'Generando...',
     'main.waiting': 'Esperando:',
+    'main.weekendClosed': 'Mercado Cerrado (Fin de Semana)',
+    'main.weekendInfo': 'Puedes obtener señales en el mercado OTC los fines de semana',
     
     // SignalCard
     'signal.title': 'SEÑAL',

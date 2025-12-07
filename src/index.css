@@ -97,6 +97,36 @@
   --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
   --border-color: rgba(59, 130, 246, 0.2);
+  
+  /* Принудительно применяем цвета для iOS Safari */
+  color-scheme: dark;
+}
+
+/* Исправление для iOS Safari - переопределение системных цветов */
+@supports (-webkit-touch-callout: none) {
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  
+  [data-theme="dark"] select,
+  [data-theme="dark"] input,
+  [data-theme="dark"] textarea,
+  [data-theme="dark"] button {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  [data-theme="dark"] select {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  [data-theme="dark"] select option {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+  }
 }
 
 body {

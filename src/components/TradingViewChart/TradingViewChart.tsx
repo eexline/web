@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '../../contexts/LanguageContext'
+import { useTheme } from '../../contexts/ThemeContext'
 import './TradingViewChart.css'
 
 interface TradingViewChartProps {
@@ -10,6 +11,7 @@ interface TradingViewChartProps {
 
 const TradingViewChart = ({ symbol, timeframe, market }: TradingViewChartProps) => {
   const { t } = useLanguage()
+  const { theme } = useTheme()
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -92,10 +94,10 @@ const TradingViewChart = ({ symbol, timeframe, market }: TradingViewChartProps) 
           symbol: tvSymbol,
           interval: tvInterval,
           timezone: 'Etc/UTC',
-          theme: 'light',
+          theme: theme === 'dark' ? 'dark' : 'light',
           style: '1',
           locale: 'en',
-          toolbar_bg: '#ffffff',
+          toolbar_bg: theme === 'dark' ? '#1a1f2e' : '#ffffff',
           enable_publishing: false,
           allow_symbol_change: true,
           hide_top_toolbar: false,
@@ -175,7 +177,7 @@ const TradingViewChart = ({ symbol, timeframe, market }: TradingViewChartProps) 
       // Небольшая задержка для завершения инициализации виджета
       setTimeout(cleanup, 100)
     }
-  }, [symbol, timeframe, market])
+  }, [symbol, timeframe, market, theme])
 
   // Если рынок OTC, показываем заглушку
   if (market === 'otc') {

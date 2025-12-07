@@ -99,8 +99,18 @@ const Main = ({
   const isOnCooldown = cooldownEnd && currentTime < cooldownEnd
   const cooldownRemaining = isOnCooldown ? Math.max(0, cooldownEnd - currentTime) : 0
 
+  // Проверяем, является ли день выходным (суббота или воскресенье)
+  const isWeekend = () => {
+    const day = new Date().getDay()
+    return day === 0 || day === 6 // 0 = воскресенье, 6 = суббота
+  }
+
+  // Проверяем, можно ли получить сигнал для Forex в выходные
+  const isForexWeekend = selectedMarket === 'forex' && isWeekend()
+
   const handleGetSignal = async () => {
     if (isOnCooldown) return // Нельзя получить сигнал во время кулдауна
+    if (isForexWeekend) return // Нельзя получить сигнал для Forex в выходные
 
     setIsLoading(true)
     // Симуляция загрузки
@@ -220,9 +230,9 @@ const Main = ({
           </div>
 
           <button
-            className={`get-signal-button ${isOnCooldown ? 'cooldown' : ''}`}
+            className={`get-signal-button ${isOnCooldown ? 'cooldown' : ''} ${isForexWeekend ? 'weekend' : ''}`}
             onClick={handleGetSignal}
-            disabled={isLoading || !!isOnCooldown}
+            disabled={isLoading || !!isOnCooldown || isForexWeekend}
           >
             {isLoading ? (
               <>
@@ -234,6 +244,13 @@ const Main = ({
                 <span className="cooldown-spinner"></span>
                 <span>{t('main.waiting')} {formatTime(cooldownRemaining)}</span>
               </>
+            ) : isForexWeekend ? (
+              <>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 2L3 7V17L10 12L17 17V7L10 2Z" />
+                </svg>
+                <span>{t('main.weekendClosed')}</span>
+              </>
             ) : (
               <>
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
@@ -243,6 +260,15 @@ const Main = ({
               </>
             )}
           </button>
+
+          {isForexWeekend && (
+            <div className="weekend-info">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm-1-9h2v6h-2V7zm0 8h2v2h-2v-2z" />
+              </svg>
+              <span>{t('main.weekendInfo')}</span>
+            </div>
+          )}
 
           {signal && <SignalCard signal={signal} />}
         </div>
