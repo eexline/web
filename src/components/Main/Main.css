@@ -581,7 +581,6 @@
 .get-signal-button {
   padding: 1.4rem 2.5rem;
   background: linear-gradient(135deg, #1e40af 0%, #2563eb 35%, #3b82f6 65%, #60a5fa 100%);
-  background-size: 200% 200%;
   color: var(--white);
   border: none;
   border-radius: 20px;
@@ -592,134 +591,33 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  transition: var(--transition);
-  box-shadow: 
-    0 8px 32px rgba(30, 64, 175, 0.35),
-    0 4px 16px rgba(30, 64, 175, 0.25),
-    0 2px 8px rgba(0, 0, 0, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
-  animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1), 
-             buttonPulse 3s ease-in-out infinite,
-             gradientShift 8s ease infinite;
   position: relative;
-  overflow: hidden;
-  z-index: 1;
-  letter-spacing: 0.3px;
+  box-shadow: 
+    0 4px 12px rgba(30, 64, 175, 0.2),
+    0 2px 6px rgba(30, 64, 175, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-@keyframes buttonPulse {
-  0%, 100% {
-    box-shadow: 
-      0 12px 40px rgba(30, 58, 138, 0.4),
-      0 6px 20px rgba(30, 58, 138, 0.3),
-      0 2px 8px rgba(0, 0, 0, 0.15),
-      0 0 0 1px rgba(255, 255, 255, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
-  }
-  50% {
-    box-shadow: 
-      0 16px 48px rgba(30, 58, 138, 0.5),
-      0 8px 24px rgba(30, 58, 138, 0.4),
-      0 4px 12px rgba(0, 0, 0, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.15),
-      0 0 40px rgba(59, 130, 246, 0.4);
-  }
-}
 
 [data-theme="dark"] .get-signal-button {
   background: linear-gradient(135deg, rgba(26, 31, 46, 0.95) 0%, rgba(30, 41, 59, 0.98) 50%, rgba(26, 31, 46, 0.95) 100%);
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    0 4px 16px rgba(0, 0, 0, 0.3),
-    0 2px 8px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(59, 130, 246, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 -1px 0 rgba(59, 130, 246, 0.1);
-  animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1), 
-             buttonPulseDark 3s ease-in-out infinite,
-             gradientShift 8s ease infinite;
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-@keyframes buttonPulseDark {
-  0%, 100% {
-    box-shadow: 
-      0 12px 40px rgba(0, 0, 0, 0.5),
-      0 6px 20px rgba(0, 0, 0, 0.4),
-      0 2px 8px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(59, 130, 246, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      inset 0 -1px 0 rgba(59, 130, 246, 0.1);
-  }
-  50% {
-    box-shadow: 
-      0 16px 48px rgba(0, 0, 0, 0.6),
-      0 8px 24px rgba(0, 0, 0, 0.5),
-      0 4px 12px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(59, 130, 246, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 -1px 0 rgba(59, 130, 246, 0.15),
-      0 0 40px rgba(59, 130, 246, 0.3);
-  }
-}
-
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.get-signal-button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.get-signal-button:hover::before {
-  width: 400px;
-  height: 400px;
-}
 
 .get-signal-button:hover {
-  transform: translateY(-6px) scale(1.03);
+  transform: translateY(-2px);
   box-shadow: 
-    0 12px 40px rgba(30, 64, 175, 0.4),
-    0 6px 20px rgba(30, 64, 175, 0.3),
-    0 2px 8px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(255, 255, 255, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    0 0 40px rgba(37, 99, 235, 0.4),
-    0 0 56px rgba(37, 99, 235, 0.25);
-  background-position: 100% 50%;
+    0 6px 16px rgba(30, 64, 175, 0.25),
+    0 3px 8px rgba(30, 64, 175, 0.2);
 }
 
 [data-theme="dark"] .get-signal-button:hover {
-  background: linear-gradient(135deg, rgba(26, 31, 46, 0.98) 0%, rgba(30, 41, 59, 1) 50%, rgba(26, 31, 46, 0.98) 100%);
   box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.6),
-    0 6px 20px rgba(0, 0, 0, 0.5),
-    0 2px 8px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(59, 130, 246, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(59, 130, 246, 0.2),
-    0 0 40px rgba(59, 130, 246, 0.3),
-    0 0 56px rgba(37, 99, 235, 0.2);
-  background-position: 100% 50%;
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
 .get-signal-button:active {
@@ -741,10 +639,8 @@
 .get-signal-button.cooldown:hover {
   transform: none;
   box-shadow: 
-    0 15px 50px rgba(30, 58, 138, 0.6),
-    0 8px 30px rgba(30, 58, 138, 0.5),
-    0 4px 15px rgba(0, 0, 0, 0.2),
-    0 0 25px rgba(59, 130, 246, 0.5);
+    0 4px 12px rgba(30, 64, 175, 0.2),
+    0 2px 6px rgba(30, 64, 175, 0.15);
 }
 
 .get-signal-button.weekend {
