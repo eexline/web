@@ -104,6 +104,32 @@
 
 /* Исправление для iOS Safari - переопределение системных цветов */
 @supports (-webkit-touch-callout: none) {
+  /* Светлая тема */
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  
+  :root select,
+  :root input,
+  :root textarea,
+  :root button,
+  [data-theme="light"] select,
+  [data-theme="light"] input,
+  [data-theme="light"] textarea,
+  [data-theme="light"] button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  
+  :root body,
+  [data-theme="light"] body {
+    background-color: var(--bg-primary) !important;
+    background: var(--bg-gradient-soft) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  /* Темная тема */
   [data-theme="dark"] {
     color-scheme: dark;
   }
@@ -125,6 +151,11 @@
   
   [data-theme="dark"] select option {
     background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  [data-theme="dark"] body {
+    background-color: var(--bg-primary) !important;
     color: var(--text-primary) !important;
   }
 }
