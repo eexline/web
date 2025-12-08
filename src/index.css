@@ -4,6 +4,13 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: #ffffff;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 30%, #93c5fd 60%, #bfdbfe 100%);
+  background-size: 400% 400%;
+}
+
 :root {
   /* Основная цветовая палитра - более насыщенные и гармоничные оттенки */
   --primary-blue: #1e40af;
@@ -122,11 +129,60 @@
     appearance: none;
   }
   
+  html {
+    background-color: #ffffff !important;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 30%, #93c5fd 60%, #bfdbfe 100%) !important;
+  }
+  
   :root body,
   [data-theme="light"] body {
-    background-color: var(--bg-primary) !important;
-    background: var(--bg-gradient-soft) !important;
+    background-color: #ffffff !important;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 30%, #93c5fd 60%, #bfdbfe 100%) !important;
+    background-size: 400% 400% !important;
     color: var(--text-primary) !important;
+  }
+  
+  [data-theme="light"] body::before,
+  :root body::before {
+    background: 
+      radial-gradient(circle at 15% 25%, rgba(37, 99, 235, 0.12) 0%, transparent 55%),
+      radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.1) 0%, transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.08) 0%, transparent 65%),
+      radial-gradient(circle at 25% 85%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 15%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, 
+        rgba(224, 242, 254, 0.4) 0%,
+        rgba(219, 234, 254, 0.5) 25%,
+        rgba(191, 219, 254, 0.45) 50%,
+        rgba(219, 234, 254, 0.5) 75%,
+        rgba(224, 242, 254, 0.4) 100%
+      ) !important;
+  }
+  
+  [data-theme="light"] body::after,
+  :root body::after {
+    background: 
+      linear-gradient(
+        45deg,
+        rgba(37, 99, 235, 0.08) 0%,
+        transparent 35%,
+        transparent 65%,
+        rgba(59, 130, 246, 0.08) 100%
+      ),
+      linear-gradient(
+        -45deg,
+        rgba(96, 165, 250, 0.06) 0%,
+        transparent 35%,
+        transparent 65%,
+        rgba(37, 99, 235, 0.06) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(59, 130, 246, 0.05) 0%,
+        transparent 45%,
+        transparent 55%,
+        rgba(96, 165, 250, 0.05) 100%
+      ) !important;
   }
   
   /* Темная тема */
